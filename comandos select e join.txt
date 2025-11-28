@@ -1,0 +1,30 @@
+-- 1. Listar peças com categoria e vendedor
+SELECT p.nome, c.nome AS categoria, v.nome AS vendedor
+FROM PECA p
+JOIN CATEGORIA c ON p.id_categoria = c.id_categoria
+JOIN VENDEDOR v ON p.id_vendedor = v.id_vendedor;
+
+-- 2. Pedidos de um cliente específico
+SELECT ped.*
+FROM PEDIDO ped
+JOIN CLIENTE cli ON cli.id_cliente = ped.id_cliente
+WHERE cli.nome = 'Carlos Silva';
+
+-- 3. Avaliações completas
+SELECT cli.nome AS cliente, p.nome AS peca, a.estrelas, a.comentario
+FROM AVALIACAO a
+JOIN CLIENTE cli ON a.id_cliente = cli.id_cliente
+JOIN PECA p ON a.id_peca = p.id_peca
+ORDER BY a.estrelas DESC;
+
+-- 4. Peças mais caras
+SELECT nome, preco
+FROM PECA
+ORDER BY preco DESC
+LIMIT 2;
+
+-- 5. Quantidade de pedidos por cliente
+SELECT cli.nome, COUNT(ped.id_pedido) AS total_pedidos
+FROM CLIENTE cli
+LEFT JOIN PEDIDO ped ON ped.id_cliente = cli.id_cliente
+GROUP BY cli.nome;

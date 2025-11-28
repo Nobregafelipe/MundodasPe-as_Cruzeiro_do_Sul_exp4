@@ -1,0 +1,97 @@
+CREATE DATABASE mundo_das_pecas;
+USE mundo_das_pecas;
+
+
+-- ============================
+-- TABELA CLIENTE
+-- ============================
+CREATE TABLE CLIENTE (
+    id_cliente INT PRIMARY KEY AUTO_ICREMENT,
+    nome VARCHAR(100) NOT NULL,
+    cpf CHAR(11) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL,
+    telefone CHAR(11) NOT NULL
+);
+
+-- ============================
+-- TABELA VENDEDOR
+-- ============================
+CREATE TABLE VENDEDOR (
+    id_vendedor INT PRIMARY KEY,
+    codigo_identificacao VARCHAR(20) NOT NULL UNIQUE,
+    nome VARCHAR(100) NOT NULL,
+    telefone CHAR(11) NOT NULL,
+    local_origem VARCHAR(100) NOT NULL
+);
+
+-- ============================
+-- TABELA CATEGORIA
+-- ============================
+CREATE TABLE CATEGORIA (
+    id_categoria INT PRIMARY KEY,
+    nome VARCHAR(50) NOT NULL
+);
+
+-- ============================
+-- TABELA PECA
+-- ============================
+CREATE TABLE PECA (
+    id_peca INT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    preco DECIMAL(10,2) NOT NULL,
+    quantidade_estoque INT NOT NULL,
+    origem VARCHAR(100) NOT NULL,
+    id_vendedor INT NOT NULL,
+    id_categoria INT NOT NULL,
+    FOREIGN KEY (id_vendedor) REFERENCES VENDEDOR(id_vendedor),
+    FOREIGN KEY (id_categoria) REFERENCES CATEGORIA(id_categoria)
+);
+
+-- ============================
+-- TABELA PEDIDO
+-- ============================
+CREATE TABLE PEDIDO (
+    id_pedido INT PRIMARY KEY,
+    id_cliente INT NOT NULL,
+    data_pedido DATE NOT NULL,
+    valor_total DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (id_cliente) REFERENCES CLIENTE(id_cliente)
+);
+
+-- ============================
+-- TABELA ITEMPEDIDO
+-- ============================
+CREATE TABLE ITEMPEDIDO (
+    id_item INT PRIMARY KEY,
+    id_pedido INT NOT NULL,
+    id_peca INT NOT NULL,
+    quantidade INT NOT NULL,
+    preco_total DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (id_pedido) REFERENCES PEDIDO(id_pedido),
+    FOREIGN KEY (id_peca) REFERENCES PECA(id_peca)
+);
+
+-- ============================
+-- TABELA NOTAFISCAL
+-- ============================
+CREATE TABLE NOTAFISCAL (
+    id_nota INT PRIMARY KEY,
+    numero VARCHAR(30) NOT NULL,
+    id_pedido INT NOT NULL UNIQUE,
+    data_emissao DATE NOT NULL,
+    FOREIGN KEY (id_pedido) REFERENCES PEDIDO(id_pedido)
+);
+
+-- ============================
+-- TABELA AVALIACAO
+-- ============================
+CREATE TABLE AVALIACAO (
+    id_avaliacao INT PRIMARY KEY,
+    id_cliente INT NOT NULL,
+    id_peca INT NOT NULL,
+    estrelas INT NOT NULL CHECK (estrelas BETWEEN 1 AND 5),
+    comentario VARCHAR(500),
+    data_avaliacao DATE NOT NULL,
+    FOREIGN KEY (id_cliente) REFERENCES CLIENTE(id_cliente),
+    FOREIGN KEY (id_peca) REFERENCES PECA(id_peca)
+);

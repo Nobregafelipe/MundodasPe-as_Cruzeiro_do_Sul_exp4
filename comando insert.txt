@@ -1,0 +1,44 @@
+-- CLIENTE
+INSERT INTO CLIENTE VALUES
+(1, 'Carlos Silva', '12345678901', 'carlos@email.com', '11988887777'),
+(2, 'João Matos', '98765432100', 'joao@email.com', '11999998888'),
+(3, 'Ana Paula', '11122233344', 'ana@email.com', '21977776666');
+
+-- VENDEDOR
+INSERT INTO VENDEDOR VALUES
+(1, 'VEND001', 'Auto Peças Paulista', '1188884444', 'São Paulo'),
+(2, 'VEND002', 'Mundial Auto Parts', '21977775555', 'Rio de Janeiro');
+
+-- CATEGORIA
+INSERT INTO CATEGORIA VALUES
+(1, 'Sistema de Freios'),
+(2, 'Motor'),
+(3, 'Suspensão');
+
+-- PECA
+INSERT INTO PECA VALUES
+(1, 'Pastilha de Freio', 120.00, 50, 'Brasil', 1, 1),
+(2, 'Filtro de Óleo', 35.00, 80, 'Brasil', 1, 2),
+(3, 'Amortecedor Dianteiro', 220.00, 20, 'Argentina', 2, 3);
+
+-- PEDIDO
+INSERT INTO PEDIDO VALUES
+(1, 1, '2025-01-20', 355.00),
+(2, 2, '2025-02-10', 440.00);
+
+-- ITEMPEDIDO
+INSERT INTO ITEMPEDIDO VALUES
+(1, 1, 1, 1, 120.00),
+(2, 1, 2, 1, 35.00),
+(3, 2, 3, 2, 440.00);
+
+-- NOTAFISCAL
+INSERT INTO NOTAFISCAL VALUES
+(1, 'NF00001', 1, '2025-01-21'),
+(2, 'NF00002', 2, '2025-02-11');
+
+-- AVALIACAO
+INSERT INTO AVALIACAO VALUES
+(1, 1, 1, 5, 'Peça excelente, recomendo!', '2025-01-25'),
+(2, 2, 3, 4, 'Bom custo-benefício.', '2025-02-15'),
+(3, 3, 2, 3, 'Entrega demorou.', '2025-02-20');

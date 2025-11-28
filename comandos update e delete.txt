@@ -1,0 +1,24 @@
+-- Diminuir estoque após venda
+UPDATE PECA
+SET quantidade_estoque = quantidade_estoque - 1
+WHERE id_peca = 1;
+
+-- Ajustar telefone do vendedor
+UPDATE VENDEDOR
+SET telefone = '11988886666'
+WHERE id_vendedor = 1;
+
+-- Atualizar avaliação
+UPDATE AVALIACAO
+SET estrelas = 5, comentario = 'Produto excelente!'
+WHERE id_avaliacao = 3;
+
+
+-- Remover avaliação
+DELETE FROM AVALIACAO WHERE id_avaliacao = 2;
+
+-- Remover item do pedido
+DELETE FROM ITEMPEDIDO WHERE id_item = 2;
+
+-- Remover pedido inexistente ou vazio
+DELETE FROM PEDIDO WHERE id_pedido = 99;
